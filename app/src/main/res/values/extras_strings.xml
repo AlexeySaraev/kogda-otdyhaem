@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="extras_channel">Напоминания о графике</string>
+    <string name="extras_private_notification">Новое напоминание</string>
+    <string name="extras_shift_details">%1$s: %2$s–%3$s</string>
+    <string name="extras_start_title">Скоро начало смены</string>
+    <string name="extras_end_title">Скоро конец смены</string>
+    <string name="extras_tomorrow_shift">Завтра рабочая смена</string>
+    <string name="extras_tomorrow_off">Завтра выходной</string>
+    <string name="extras_tomorrow_common">Завтра вы отдыхаете вместе</string>
+    <string name="extras_tomorrow_common_body">По вашим графикам завтра общий выходной.</string>
+    <string name="extras_tomorrow_vacation">Завтра начинается отпуск</string>
+    <string name="extras_confirm">Подтвердите отработанную смену</string>
+    <string name="extras_advance">Скоро дата аванса</string>
+    <string name="extras_payday">Скоро дата зарплаты</string>
+    <string name="extras_calendar_reminder">Напоминание из календаря</string>
+    <string name="extras_widget_description">График смен и ближайший выходной. Увеличьте виджет, чтобы видеть неделю или месяц.</string>
+    <string name="extras_widget_no_job">Создайте график в приложении</string>
+    <string name="extras_widget_undefined">Смена не задана</string>
+    <string name="extras_widget_shift_in_progress">Смена идёт</string>
+    <string name="extras_widget_off_today">Сегодня выходной</string>
+    <string name="extras_widget_next_shift">Смена: %1$s, %2$s</string>
+    <string name="extras_widget_common">Общий выходной: %1$s</string>
+    <string name="extras_widget_paid">Выплачено за месяц: %1$s</string>
+    <string name="extras_widget_cell_access">%1$s, %2$s</string>
+    <string name="extras_widget_loading">Открываем настройки виджета…</string>
+    <string name="extras_widget_load_error">Не удалось открыть сохранённые графики.</string>
+    <string name="extras_widget_configure">Виджет «Когда отдыхаем?»</string>
+    <string name="extras_widget_choose_job">График</string>
+    <string name="extras_widget_first_job">Основной график</string>
+    <string name="extras_widget_theme">Тема</string>
+    <string name="extras_widget_theme_system">Как в системе</string>
+    <string name="extras_widget_theme_light">Светлая</string>
+    <string name="extras_widget_theme_dark">Тёмная</string>
+    <string name="extras_widget_opacity">Непрозрачность фона</string>
+    <string name="extras_widget_opacity_value">Непрозрачность фона: %1$d%%</string>
+    <string name="extras_widget_show_next">Показывать ближайшую смену и выходной</string>
+    <string name="extras_widget_show_common">Показывать общий выходной в большом виджете</string>
+    <string name="extras_widget_show_paid">Показывать выплаченное за месяц</string>
+    <string name="extras_widget_save">Сохранить</string>
+    <plurals name="extras_widget_until_days">
+        <item quantity="one">До выходного %d день</item>
+        <item quantity="few">До выходного %d дня</item>
+        <item quantity="many">До выходного %d дней</item>
+        <item quantity="other">До выходного %d дня</item>
+    </plurals>
+</resources>

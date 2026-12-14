@@ -1,0 +1,2 @@
+<resources><string name="app_name">Когда отдыхаем?</string>
+<style name="Theme.Kogda" parent="android:style/Theme.Material.Light.NoActionBar"><item name="android:windowLightStatusBar">true</item><item name="android:windowActionModeOverlay">true</item><item name="android:windowBackground">#F7F9F8</item></style></resources>

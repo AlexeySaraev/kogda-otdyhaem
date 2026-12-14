@@ -1,0 +1,23 @@
+# Local configuration and generated output
+.gradle/
+.kotlin/
+.idea/
+.openai/
+**/build/
+local.properties
+*.iml
+.DS_Store
+node_modules/
+coverage/
+.env*
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.apk
+*.aab
+*.db
+*.db-shm
+*.db-wal
+*.log
