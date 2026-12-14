@@ -1,0 +1,16 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Когда отдыхаем? · календарь смен</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="wrap title">
+<div class="identity"><div class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4M17 3v4M3 10h18m-13 5 2.5 2.5L16 13"/></svg></div><div><h1>Когда отдыхаем?</h1><p>Календарь смен и общих выходных</p></div></div><span class="badge">БРАУЗЕРНОЕ ДЕМО</span>
+</header>
+<main class="wrap">
+<section class="hero"><div><p class="eyebrow">ВАШИ ГРАФИКИ</p><h2>Планы легче строить вместе</h2><p>Нажми на день и посмотри, когда вы оба свободны.</p></div><button id="edit" class="cta" type="button">Настроить графики</button></section>
+<section class="panel quick" aria-labelledby="quick-title">
+<div class="quickintro"><p class="eyebrow">ПОИСК НА 60 ДНЕЙ</p><h2 id="quick-title">Когда увидимся?</h2><p>До трёх ближайших окон, когда вы оба свободны.</p></div>
+<form id="quick-form" class="quick-form"><label>Не раньше<input id="quick-after" type="time" required value="17:00"></label><label>Минимум минут<input id="quick-minimum" type="number" min="1" max="1440" step="1" value="180" required inputmode="numeric"></label><button class="cta" type="submit">Найти ближайшие окна</button></form>
+<div id="quick-results" aria-live="polite" hidden></div></section>
+<div class="layout"><section class="panel calendar" aria-label="Календарь"><div class="monthbar"><h2 id="month"></h2><div class="nav"><button type="button" id="prev" aria-label="Предыдущий месяц">‹</button><button type="button" id="home">Сегодня</button><button type="button" id="next" aria-label="Следующий месяц">›</button></div></div>
+<div class="week" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="days" id="days"></div><div id="legend" class="legend"></div></section>
+<aside class="panel details"><p class="eyebrow">ВЫБРАННЫЙ ДЕНЬ</p><h2 id="day"></h2><div id="shifts" class="shifts"></div><div class="free"><strong>Свободны вместе</strong><ul id="free"></ul></div><button id="override" type="button" class="subtle">Изменить смены на этот день</button></aside></div>
+<p class="note">Здесь уже есть пример двух графиков. Изменения хранятся в этом браузере и не переносятся в Android. Зарплата, QR-обмен и виджет в демо не включены.</p>
+<dialog id="dialog"><form id="form"><div class="dialogtitle"><h2 id="dialogtitle"></h2><button class="x" id="close" type="button" aria-label="Закрыть">×</button></div><div id="fields"></div><div class="actions"><button id="cancel" class="subtle" type="button">Отмена</button><button class="cta">Сохранить</button></div></form></dialog>
+</main><script src="model.js"></script><script src="ui.js"></script></body></html>

@@ -426,15 +426,18 @@ object CommonAvailability {
         windowEnd: LocalTime,
         minimum: Duration = Duration.ZERO,
         excludedDates: Set<LocalDate> = emptySet(),
+        notBefore: Instant? = null,
+        limit: Int = Int.MAX_VALUE,
     ): List<FreeWindow> {
-        require(from <= toInclusive && !minimum.isNegative)
-        if (people.isEmpty()) return emptyList()
+        require(from <= toInclusive && !minimum.isNegative && limit >= 0)
+        if (people.isEmpty() || limit == 0) return emptyList()
         val overnight = windowEnd <= windowStart
         return buildList {
             for (date in dates(from, toInclusive)) {
                 if (date in excludedDates) continue
                 val endDate = (if (overnight) date.shiftOrNull(1) else date) ?: continue
-                val start = date.atTime(windowStart).realInstant(zone)
+                val dayStart = date.atTime(windowStart).realInstant(zone)
+                val start = notBefore?.let { maxOf(it, dayStart) } ?: dayStart
                 val end = endDate.atTime(windowEnd).realInstant(zone)
                 if (start >= end) continue
                 val busy = busyRanges(start, end, people).toMutableList()
@@ -446,14 +449,41 @@ object CommonAvailability {
                 for (range in busy.sortedBy { it.start }) {
                     if (cursor < range.start && Duration.between(cursor, range.start) >= minimum) {
                         add(FreeWindow(date, cursor, range.start))
+                        if (size == limit) return@buildList
                     }
                     cursor = maxOf(cursor, range.end)
                 }
                 if (cursor < end && Duration.between(cursor, end) >= minimum) {
                     add(FreeWindow(date, cursor, end))
+                    if (size == limit) return@buildList
                 }
             }
         }
+    }
+
+    /**
+     * Find the first three future meeting windows over 60 local calendar days.
+     * Each day is searched from [after] through midnight in the chosen zone.
+     * Round the live cutoff forward to a whole minute so the displayed start
+     * is never in the past.
+     */
+    fun nextFreeHours(
+        now: Instant,
+        zone: ZoneId,
+        people: List<AvailabilityPerson>,
+        after: LocalTime,
+        minimum: Duration,
+    ): List<FreeWindow> {
+        require(minimum > Duration.ZERO)
+        if (people.size < 2) return emptyList()
+        val firstDay = now.atZone(zone).toLocalDate()
+        val minute = now.truncatedTo(ChronoUnit.MINUTES)
+        val cutoff = if (minute < now) minute.plusSeconds(60) else minute
+        val lastDay = firstDay.shiftOrNull(59) ?: LocalDate.MAX
+        return freeHours(
+            firstDay, lastDay, zone, people, after, LocalTime.MIDNIGHT, minimum,
+            notBefore = cutoff, limit = 3,
+        )
     }
 
     fun consecutiveRuns(available: Iterable<LocalDate>): List<DateRun> {
